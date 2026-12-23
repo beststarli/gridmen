@@ -1,12 +1,13 @@
 import { IViewContext } from "@/views/IViewContext";
 import { ITemplate } from "../iTemplate";
-import { IResourceNode } from "../scene/iscene"
+import { IResourceNode } from "../scene/iResourceNode"
 import VectorCheck from "./vectorCheck";
 import VectorCreation from "./vectorCreation";
 import VectorEdit from "./vectorEdit"
 import { ContextMenuContent, ContextMenuItem } from '@/components/ui/context-menu'
 import { Delete, Edit3, FilePlusCorner, Info } from "lucide-react";
-import { ResourceNode, ResourceTree } from "../scene/scene";
+import { ResourceNode } from "../scene/ResourceNode"
+import { ResourceTree } from "../scene/ResourceTree";
 import { useLayerStore, useSelectedNodeStore, useToolPanelStore } from "@/store/storeSet"
 import * as api from '../api/apis'
 import { linkNode } from "../api/node";

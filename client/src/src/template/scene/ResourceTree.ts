@@ -1,54 +1,8 @@
 import * as api from '../api/apis'
-import { IResourceNode, IResourceTree } from "./iscene"
 import { TEMPLATE_REGISTRY } from '@/registry/templateRegistry'
-import { ITemplate } from '../iTemplate'
-import { unlinkNode } from '../api/node'
-
-export class ResourceNode implements IResourceNode {
-    key: string
-    lockId: string | null = null
-    aligned: boolean = false
-    isTemp: boolean = false
-    tree: ResourceTree
-    template: ITemplate | null
-    parent: IResourceNode | null
-    children: Map<string, IResourceNode> = new Map()
-
-    context: any
-    mountParams: any | null = null
-
-    get id(): string { return this.key }
-    get name(): string { return this.key.split('.').pop() || '' }
-    get template_name(): string { return this.template?.templateName || '' }
-
-    // private _pageContext: DefaultPageContext | undefined | null = null
-
-    constructor(tree: ResourceTree, node_key: string, parent: IResourceNode | null, template: ITemplate | null) {
-        this.key = node_key
-        this.tree = tree
-        this.parent = parent
-        this.template = template
-        this.context = undefined
-        this.mountParams = undefined
-    }
-
-    async close(): Promise<void> {
-        const cleanup = (this.context as any)?.__cleanup as Record<string, (() => void)> ?? {}
-        for (const dispose of Object.values(cleanup)) {
-            dispose?.()
-        }
-        delete (this.context as any).__cleanup
-
-        if (!this.isTemp && this.lockId) {
-            await unlinkNode(this.nodeInfo, this.lockId!)
-            this.lockId = null
-        }
-    }
-
-    get nodeInfo(): string {
-        return this.tree.leadIP ? `${this.tree.leadIP}::${this.key}` : this.key
-    }
-}
+import { ResourceNode } from './ResourceNode'
+import type { IResourceNode } from './iResourceNode'
+import type { IResourceTree } from './IResourceTree'
 
 interface TreeUpdateCallback {
     (): void
@@ -145,7 +99,7 @@ export class ResourceTree implements IResourceTree {
                 this.scene.set(childKey, resourceChild)
             } else if (!resourceChild.isTemp && !backendChildKeys.has(childKey)) {
                 // Drop stale non-temp nodes that no longer exist in backend
-                this.scene.delete(childKey)
+                this.removeSubtreeFromScene(resourceChild)
             }
         }
         ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -259,7 +213,9 @@ export class ResourceTree implements IResourceTree {
         const parent = node.parent as ResourceNode
         parent.children.delete(node.id)
 
-        this.scene.delete(node.id)
+        // Recursively drop the whole subtree from the global scene index,
+        // otherwise aligned descendants stay orphaned and queryable.
+        this.removeSubtreeFromScene(node)
         await this.alignNodeInfo(parent, true)
 
         if (this.editingNodeIds.has(node.id)) {
@@ -268,6 +224,18 @@ export class ResourceTree implements IResourceTree {
 
         this.handleNodeRemove(node) // notify all trees that the node has been removed
         this.notifyDomUpdate()
+    }
+
+    /**
+     * Recursively remove a node and all of its descendants from the scene map.
+     * Descendants that were aligned/expanded earlier live in the global index
+     * even after their ancestor disappears, so a plain scene.delete(id) leaks them.
+     */
+    private removeSubtreeFromScene(node: IResourceNode): void {
+        for (const child of node.children.values()) {
+            this.removeSubtreeFromScene(child)
+        }
+        this.scene.delete(node.id)
     }
 
     isNodeExpanded(nodeId: string): boolean {

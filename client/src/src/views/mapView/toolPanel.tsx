@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { MapViewContext } from './mapView'
-import { IResourceNode } from '@/template/scene/iscene'
+import { IResourceNode } from '@/template/scene/iResourceNode'
 import { useToolPanelStore } from '@/store/storeSet'
 
 interface NodeTemplateFunctionSet {
@@ -30,17 +30,16 @@ export default function ToolPanel({
 
     const currentViewModel = viewModels?.[templateName] || viewModels?.['default'] || null
 
-    const context: MapViewContext = useMemo(
-        () => ({
-            map: mapContainer,
-            drawInstance,
-            setMap: (map: mapboxgl.Map) => {
-                console.log('setMap', map)
-            },
-            setDrawInstance: (drawInstance: MapboxDraw) => {
-                console.log('setDrawInstance', drawInstance)
-            },
-        }),
+    const context: MapViewContext = useMemo(() => ({
+        map: mapContainer,
+        drawInstance,
+        setMap: (map: mapboxgl.Map) => {
+            console.log('setMap', map)
+        },
+        setDrawInstance: (drawInstance: MapboxDraw) => {
+            console.log('setDrawInstance', drawInstance)
+        },
+    }),
         [mapContainer, drawInstance]
     )
 

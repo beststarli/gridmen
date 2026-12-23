@@ -3,10 +3,11 @@ import LoginPage from "./loginPage/loginPage"
 import ResourceTreeComponent from "./resourceTree/resourceTree"
 import SettingView from "./settingView/settingView"
 import { ICON_REGISTRY } from "@/registry/iconRegistry"
-import { IResourceNode } from "@/template/scene/iscene"
+import { IResourceNode } from "@/template/scene/iResourceNode"
 import IconBar, { IconBarClickHandlers } from "./iconBar"
 import MapViewComponent from "@/views/mapView/mapViewComponent"
-import { ResourceNode, ResourceTree } from "@/template/scene/scene"
+import { ResourceNode } from "@/template/scene/ResourceNode"
+import { ResourceTree } from "@/template/scene/ResourceTree"
 import TableViewComponent from "@/views/tableView/tableViewComponent"
 import { useSelectedNodeStore, useSettingStore, useToolPanelStore } from "@/store/storeSet"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
@@ -194,7 +195,6 @@ function FrameworkShell() {
     }, [privateTree, publicTree, setSelectedNodeKey])
 
     useEffect(() => {
-        // Only initialize resource trees when actually entering /framework and logged in.
         if (!isLoggedIn) return
         if (!location.pathname.startsWith('/framework')) return
         if (treeInitRef.current) return

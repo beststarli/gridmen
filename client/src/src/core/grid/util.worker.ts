@@ -162,7 +162,7 @@ export async function getGridBlockInfo(
     blockInfo: number,
     callback: Callback<any>
 ) {
-    
+
 }
 
 export async function savePatch(

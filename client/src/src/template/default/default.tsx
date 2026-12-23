@@ -2,8 +2,9 @@ import { toast } from 'sonner'
 import * as api from '../api/apis'
 import DefaultPage from "./defaultPage"
 import { ITemplate } from "../iTemplate"
-import { IResourceNode } from "../scene/iscene"
-import { ResourceNode, ResourceTree } from '../scene/scene'
+import { IResourceNode } from "../scene/iResourceNode"
+import { ResourceNode } from '../scene/ResourceNode'
+import { ResourceTree } from '../scene/ResourceTree'
 import { Delete, FilePlusCorner, FolderPlus } from "lucide-react"
 import { ContextMenuContent, ContextMenuItem } from '@/components/ui/context-menu'
 import { useSelectedNodeStore } from '@/store/storeSet'

@@ -5,9 +5,10 @@ import PatchCheck from './patchCheck'
 import { linkNode } from '../api/node'
 import { ITemplate } from "../iTemplate"
 import PatchCreation from './patchCreation'
-import { IResourceNode } from "../scene/iscene"
+import { IResourceNode } from "../scene/iResourceNode"
 import { IViewContext } from "@/views/IViewContext"
-import { ResourceNode, ResourceTree } from "../scene/scene"
+import { ResourceNode } from "../scene/ResourceNode"
+import { ResourceTree } from "../scene/ResourceTree"
 import { Delete, Edit3, Info, FilePlusCorner } from "lucide-react"
 import { useLayerStore, useToolPanelStore, useSelectedNodeStore } from '@/store/storeSet'
 import { ContextMenuContent, ContextMenuItem } from '@/components/ui/context-menu'

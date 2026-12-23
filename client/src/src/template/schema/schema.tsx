@@ -4,10 +4,11 @@ import SchemaEdit from "./schemaEdit"
 import SchemaCheck from "./schemaCheck"
 import { ITemplate } from "../iTemplate"
 import SchemaCreation from "./schemaCreation"
-import { IResourceNode } from "../scene/iscene"
+import { IResourceNode } from "../scene/iResourceNode"
 import { useLayerStore, useSelectedNodeStore, useToolPanelStore } from '@/store/storeSet'
 import { IViewContext } from "@/views/IViewContext"
-import { ResourceNode, ResourceTree } from "../scene/scene"
+import { ResourceNode } from "../scene/ResourceNode"
+import { ResourceTree } from "../scene/ResourceTree"
 import { Delete, Edit3, FilePlusCorner, Info } from "lucide-react"
 import { ContextMenuContent, ContextMenuItem } from '@/components/ui/context-menu'
 import { linkNode } from '../api/node'

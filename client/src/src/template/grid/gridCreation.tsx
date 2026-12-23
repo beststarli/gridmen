@@ -14,12 +14,13 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { IResourceNode } from '../scene/iscene'
+import { IResourceNode } from '../scene/iResourceNode'
 import { IViewContext } from '@/views/IViewContext'
 import { Checkbox } from "@/components/ui/checkbox"
 import { Separator } from "@/components/ui/separator"
 import { MapViewContext } from '@/views/mapView/mapView'
-import { ResourceNode, ResourceTree } from '../scene/scene'
+import { ResourceNode } from '../scene/ResourceNode'
+import { ResourceTree } from '../scene/ResourceTree'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { useLayerGroupStore, useToolPanelStore } from "@/store/storeSet"
 import { addMapPatchBounds, clearMapPatchBounds, cn, convertBoundsCoordinates } from '@/utils/utils'

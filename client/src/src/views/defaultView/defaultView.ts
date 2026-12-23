@@ -1,4 +1,4 @@
-import { IResourceNode } from "@/template/scene/iscene";
+import { IResourceNode } from "@/template/scene/iResourceNode";
 import { IView } from "./iViewNode";
 
 export default class DefaultView implements IView {

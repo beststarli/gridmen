@@ -1,4 +1,4 @@
-import { IResourceNode } from "./scene/iscene"
+import { IResourceNode } from "./scene/iResourceNode"
 
 export interface ITemplate {
     templateName: string | null

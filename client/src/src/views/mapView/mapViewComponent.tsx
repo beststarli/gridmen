@@ -18,7 +18,7 @@ import 'mapbox-gl/dist/mapbox-gl.css'
 import { useSettingStore } from '@/store/storeSet'
 import MapView, { MapViewContext } from './mapView'
 import { VIEW_REGISTRY } from '@/registry/viewRegistry'
-import { IResourceNode } from '@/template/scene/iscene'
+import { IResourceNode } from '@/template/scene/iResourceNode'
 import { layerOrderCoordinator } from './layerOrderCoordinator'
 import { calculateRectangleCoordinates, debounce } from '@/utils/utils'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"

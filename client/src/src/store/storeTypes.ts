@@ -1,4 +1,4 @@
-import { ResourceNode } from "@/template/scene/scene";
+import { ResourceNode } from "@/template/scene/ResourceNode";
 
 export interface SelectedNodeStore {
     selectedNodeKey: string | null;

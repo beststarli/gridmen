@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import { Layer, LayerGroupStore, LayerStore, SelectedNodeStore, SettingsProps, TempNewNodeProps, ToolPanelStore } from "./storeTypes"
-import { ResourceNode } from '@/template/scene/scene'
+import { ResourceNode } from '@/template/scene/ResourceNode'
 import { getEnvMapboxAccessToken } from '@/utils/mapboxToken'
 import { GRIDMEN_SETTINGS_STORAGE_KEY } from '@/utils/apiBaseUrl'
 

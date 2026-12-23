@@ -1,4 +1,5 @@
-import { ITemplate } from "../iTemplate"
+import type { ITemplate } from "../iTemplate"
+import type { IResourceTree } from "./IResourceTree"
 
 export interface IResourceNode {
     id: string
@@ -12,11 +13,4 @@ export interface IResourceNode {
     template_name: string | null
     parent: IResourceNode | null
     children: Map<string, IResourceNode>
-}
-
-export interface IResourceTree {
-    root: IResourceNode
-
-    setRoot(root: IResourceNode): Promise<void>
-    alignNodeInfo(node: IResourceNode, force: boolean): Promise<void>
 }
